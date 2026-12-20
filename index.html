@@ -3,22 +3,21 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Coding Academy</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
-header{background:#101f35;padding:18px;text-align:center;border-bottom:2px solid #e9b949}
-h1{color:#f4c44e;margin:5px}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px}
-button{background:#e9b949;color:#101827;border:0;padding:11px 16px;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
+header{background:#101f35;padding:20px;text-align:center;border-bottom:2px solid #e9b949}
+h1,h2,h3{color:#f4c44e}
+nav{display:flex;justify-content:center;flex-wrap:wrap;padding:12px}
+button{background:#e9b949;color:#101827;border:0;padding:12px 16px;border-radius:7px;font-weight:bold;margin:5px;cursor:pointer}
 button:hover{background:#ffda75}
 section{padding:18px;max-width:950px;margin:auto}
 .card{background:#142640;padding:18px;margin:12px 0;border-radius:12px;border:1px solid #31445f}
-h2,h3{color:#f4c44e}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:1px solid #60718a;background:#09182b;color:white}
+input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:1px solid #60718a;background:#09182b;color:white}
 textarea{min-height:140px;font-family:monospace}
-iframe{width:100%;height:300px;border:0;background:#000;border-radius:8px}
+iframe{width:100%;height:280px;border:0;background:#000;border-radius:8px}
 .hidden{display:none}
 footer{text-align:center;padding:25px;color:#aab8ca}
 .small{color:#b8c6d8;font-size:14px}
@@ -42,7 +41,7 @@ footer{text-align:center;padding:25px;color:#aab8ca}
 <section id="home">
 <div class="card">
 <h2>Welcome to Free Coding Academy!</h2>
-<p>यहाँ HTML, CSS और JavaScript सीखें और अपनी वेबसाइट बनाना सीखें।</p>
+<p>यहाँ HTML, CSS और JavaScript सीखें और अपनी वेबसाइट बनाएँ।</p>
 <button onclick="show('courses')">Start Learning</button>
 </div>
 <div class="card">
@@ -54,35 +53,39 @@ footer{text-align:center;padding:25px;color:#aab8ca}
 <section id="courses" class="hidden">
 <h2>Our Courses</h2>
 <input id="search" placeholder="कोर्स खोजें..." oninput="searchCourses()">
-<div id="courseList">
+
 <div class="card course">
 <h3>HTML Development</h3>
 <p>वेबसाइट का ढाँचा बनाना सीखें।</p>
-<button onclick="openCourse('HTML')">Start HTML</button>
+<button onclick="playLesson('html')">HTML वीडियो चलाएँ</button>
 </div>
+
 <div class="card course">
 <h3>CSS Development</h3>
 <p>वेबसाइट को सुंदर बनाना सीखें।</p>
-<button onclick="openCourse('CSS')">Start CSS</button>
+<button onclick="playLesson('css')">CSS वीडियो चलाएँ</button>
 </div>
+
 <div class="card course">
 <h3>JavaScript Development</h3>
 <p>वेबसाइट में काम करने वाले फीचर बनाना सीखें।</p>
-<button onclick="openCourse('JavaScript')">Start JavaScript</button>
-</div>
+<button onclick="playLesson('js')">JavaScript वीडियो चलाएँ</button>
 </div>
 </section>
 
 <section id="video" class="hidden">
 <h2>Video Lessons</h2>
 <div class="card">
-<p>अपना YouTube वीडियो लिंक नीचे डालें। वीडियो इसी वेबसाइट में चलेगा।</p>
-<input id="videoLink" placeholder="YouTube वीडियो लिंक यहाँ डालें">
-<button onclick="playVideo()">Play Video</button>
-<iframe id="player" allowfullscreen
+<p id="lessonTitle">अपना कोर्स चुनें।</p>
+<button onclick="playLesson('html')">HTML</button>
+<button onclick="playLesson('css')">CSS</button>
+<button onclick="playLesson('js')">JavaScript</button>
+<iframe id="player"
+title="Coding lesson video"
+allowfullscreen
 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
 </iframe>
-<p class="small">वीडियो चलाने के लिए असली YouTube वीडियो लिंक जरूरी है।</p>
+<p class="small">वीडियो इसी वेबसाइट के अंदर चलेगा।</p>
 </div>
 </section>
 
@@ -90,7 +93,7 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; pic
 <h2>HTML Code Editor</h2>
 <div class="card">
 <p>नीचे अपना HTML कोड लिखें और Run दबाएँ।</p>
-<textarea id="code" placeholder="अपना HTML कोड यहाँ लिखें"><h1>Hello World!</h1>
+<textarea id="code"><h1>Hello World!</h1>
 <p>My first website</p></textarea>
 <button onclick="runCode()">Run Code</button>
 <button onclick="clearCode()">Clear</button>
@@ -106,7 +109,6 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; pic
 <input id="studentName" placeholder="अपना नाम लिखें">
 <button onclick="saveName()">Save Name</button>
 <p id="welcome"></p>
-<p id="progress">Completed lessons: 0</p>
 </div>
 </section>
 
@@ -129,31 +131,31 @@ c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
 });
 }
 
-function openCourse(name){
+function playLesson(type){
 show('video');
-document.getElementById('videoLink').value='';
-document.getElementById('player').src='';
-alert(name+' course चुना गया। अब इस पाठ का YouTube लिंक डालें।');
+let player=document.getElementById('player');
+let title=document.getElementById('lessonTitle');
+let links={
+html:{
+name:'HTML Complete Course in Hindi',
+url:'https://www.youtube-nocookie.com/embed/5ccq_nLHneE'
+},
+css:{
+name:'CSS Tutorial in Hindi',
+url:'https://www.youtube-nocookie.com/embed/WyxzAU3p8CE'
+},
+js:{
+name:'JavaScript Course in Hindi',
+url:'https://www.youtube-nocookie.com/embed/videoseries?list=PLwGdqUZWnOp1hqyT6h7pY0RlXIIGlE5U0'
 }
-
-function playVideo(){
-let link=document.getElementById('videoLink').value.trim();
-let id='';
-try{
-let u=new URL(link);
-if(u.hostname.includes('youtu.be')) id=u.pathname.slice(1);
-else if(u.hostname.includes('youtube.com')){
-id=u.searchParams.get('v')||'';
-if(!id && u.pathname.includes('/embed/')) id=u.pathname.split('/embed/')[1].split('/')[0];
-}
-}catch(e){}
-if(!id){alert('कृपया सही YouTube वीडियो लिंक डालें।');return;}
-document.getElementById('player').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);
+};
+title.innerText=links[type].name;
+player.src=links[type].url;
 }
 
 function runCode(){
-let code=document.getElementById('code').value;
-document.getElementById('result').srcdoc=code;
+document.getElementById('result').srcdoc=
+document.getElementById('code').value;
 }
 
 function clearCode(){
