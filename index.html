@@ -6,150 +6,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Coding Academy</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080d18;color:white;font-family:Arial,sans-serif}
-header{background:#111a2b;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:21px;font-weight:bold;color:#f5c451}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(130deg,#152b50,#080d18)}
-.hero h1{font-size:clamp(30px,7vw,52px);margin:20px}
-.hero span{color:#f5c451}
-.hero p{color:#ccd3e0;line-height:1.8}
-button{background:#f5c451;color:#111;border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer;margin:5px}
-button:hover{opacity:.85}
-section{padding:45px 6%}
-h2{text-align:center;margin-bottom:25px}
-input,textarea{width:100%;padding:13px;background:#101b2e;color:white;border:1px solid #40516c;border-radius:7px;margin:10px 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:#142139;padding:22px;border:1px solid #34435b;border-radius:12px}
-.card h3{color:#f5c451;margin-bottom:10px}
-.card p{color:#c4ccda;line-height:1.6}
-#videoBox,#editorBox{background:#111b2c;padding:20px;border-radius:12px}
-video{width:100%;max-height:350px;background:#000}
-textarea{min-height:180px;font-family:monospace;resize:vertical}
-#result{width:100%;height:300px;background:white;border:0;border-radius:8px}
-.lesson{display:none}
-.lesson.active{display:block}
-footer{text-align:center;padding:25px;color:#aab4c5;background:#111a2b}
-@media(max-width:600px){header{justify-content:center}nav{text-align:center}}
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{background:#101f35;padding:18px;text-align:center;border-bottom:2px solid #e9b949}
+h1{color:#f4c44e;margin:5px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px}
+button{background:#e9b949;color:#101827;border:0;padding:11px 16px;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{background:#ffda75}
+section{padding:18px;max-width:950px;margin:auto}
+.card{background:#142640;padding:18px;margin:12px 0;border-radius:12px;border:1px solid #31445f}
+h2,h3{color:#f4c44e}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:1px solid #60718a;background:#09182b;color:white}
+textarea{min-height:140px;font-family:monospace}
+iframe{width:100%;height:300px;border:0;background:#000;border-radius:8px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#aab8ca}
+.small{color:#b8c6d8;font-size:14px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">✦ FREE CODING ACADEMY</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#courses">Courses</a>
-<a href="#videos">Videos</a>
-<a href="#editor">Code Editor</a>
-</nav>
+<h1>Free Coding Academy</h1>
+<p>Learn Coding • Build Your Future</p>
 </header>
 
-<div class="hero" id="home">
-<h1>Learn Coding.<br><span>Build Your Future.</span></h1>
-<p>बिल्कुल शुरुआत से Coding सीखें। खुद वेबसाइट बनाएँ और अपना भविष्य तैयार करें।</p>
-<button onclick="goTo('courses')">Start Learning</button>
-</div>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('courses')">Courses</button>
+<button onclick="show('video')">Videos</button>
+<button onclick="show('editor')">Code Editor</button>
+<button onclick="show('account')">My Account</button>
+</nav>
 
-<section id="courses">
-<h2>हमारे Coding Courses</h2>
-<input id="search" placeholder="कोर्स खोजें..." oninput="searchCourses()">
-<div class="cards" id="courseList">
-<div class="card"><h3>HTML</h3><p>वेबसाइट का ढाँचा बनाना सीखें।</p><button onclick="openLesson('html')">सीखना शुरू करें</button></div>
-<div class="card"><h3>CSS</h3><p>वेबसाइट को सुंदर बनाना सीखें।</p><button onclick="openLesson('css')">सीखना शुरू करें</button></div>
-<div class="card"><h3>JavaScript</h3><p>वेबसाइट में काम करने वाले फीचर बनाएँ।</p><button onclick="openLesson('js')">सीखना शुरू करें</button></div>
-<div class="card"><h3>Web Development</h3><p>पूरी वेबसाइट बनाना सीखें।</p><button onclick="goTo('editor')">अभ्यास करें</button></div>
-</div>
-</section>
-
-<section id="lessons">
-<h2>आपकी Coding Classes</h2>
-<div id="html" class="lesson card">
-<h3>HTML Lesson 1</h3>
-<p>HTML से वेबसाइट का ढाँचा बनता है। इसमें Heading, Paragraph और Button बनाए जाते हैं।</p>
-</div>
-<div id="css" class="lesson card">
-<h3>CSS Lesson 1</h3>
-<p>CSS से रंग, आकार, डिजाइन और वेबसाइट का लेआउट तैयार किया जाता है।</p>
-</div>
-<div id="js" class="lesson card">
-<h3>JavaScript Lesson 1</h3>
-<p>JavaScript से बटन, सर्च और वेबसाइट के दूसरे इंटरैक्टिव फीचर काम करते हैं।</p>
-</div>
-</section>
-
-<section id="videos">
-<h2>Video Learning</h2>
-<div id="videoBox">
-<p>अपनी वीडियो क्लास यहाँ देख सकेंगे।</p>
-<video id="player" controls>
-<source id="videoSource" src="" type="video/mp4">
-आपका ब्राउज़र वीडियो सपोर्ट नहीं करता।
-</video>
-<p id="videoMessage">अभी वीडियो क्लास का लिंक नहीं जोड़ा गया है।</p>
-</div>
-</section>
-
-<section id="editor">
-<h2>Live Coding Practice</h2>
-<div id="editorBox">
-<p>यहाँ अपना HTML, CSS और JavaScript कोड लिखें:</p>
-<textarea id="code" spellcheck="false"><h1>Hello World!</h1>
-<p>My first website.</p>
-<button onclick="alert('Welcome!')">Click Me</button>
-<style>
-body {background: lightblue; text-align:center; padding:30px}
-</style></textarea>
-<button onclick="runCode()">▶ Run Code</button>
-<button onclick="clearCode()">Clear Code</button>
-<h3>आपका Result:</h3>
-<iframe id="result" title="Code Result" sandbox="allow-scripts"></iframe>
-</div>
-</section>
-
-<section id="about">
-<h2>हमारे बारे में</h2>
+<section id="home">
 <div class="card">
-<p>Free Coding Academy का उद्देश्य सभी को मुफ्त में Coding सिखाना है। यहाँ विद्यार्थी सीखेंगे, अभ्यास करेंगे और अपनी वेबसाइट बनाएँगे।</p>
+<h2>Welcome to Free Coding Academy!</h2>
+<p>यहाँ HTML, CSS और JavaScript सीखें और अपनी वेबसाइट बनाना सीखें।</p>
+<button onclick="show('courses')">Start Learning</button>
+</div>
+<div class="card">
+<h3>हमारे Courses</h3>
+<p>HTML • CSS • JavaScript • Web Development</p>
+</div>
+</section>
+
+<section id="courses" class="hidden">
+<h2>Our Courses</h2>
+<input id="search" placeholder="कोर्स खोजें..." oninput="searchCourses()">
+<div id="courseList">
+<div class="card course">
+<h3>HTML Development</h3>
+<p>वेबसाइट का ढाँचा बनाना सीखें।</p>
+<button onclick="openCourse('HTML')">Start HTML</button>
+</div>
+<div class="card course">
+<h3>CSS Development</h3>
+<p>वेबसाइट को सुंदर बनाना सीखें।</p>
+<button onclick="openCourse('CSS')">Start CSS</button>
+</div>
+<div class="card course">
+<h3>JavaScript Development</h3>
+<p>वेबसाइट में काम करने वाले फीचर बनाना सीखें।</p>
+<button onclick="openCourse('JavaScript')">Start JavaScript</button>
+</div>
+</div>
+</section>
+
+<section id="video" class="hidden">
+<h2>Video Lessons</h2>
+<div class="card">
+<p>अपना YouTube वीडियो लिंक नीचे डालें। वीडियो इसी वेबसाइट में चलेगा।</p>
+<input id="videoLink" placeholder="YouTube वीडियो लिंक यहाँ डालें">
+<button onclick="playVideo()">Play Video</button>
+<iframe id="player" allowfullscreen
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+</iframe>
+<p class="small">वीडियो चलाने के लिए असली YouTube वीडियो लिंक जरूरी है।</p>
+</div>
+</section>
+
+<section id="editor" class="hidden">
+<h2>HTML Code Editor</h2>
+<div class="card">
+<p>नीचे अपना HTML कोड लिखें और Run दबाएँ।</p>
+<textarea id="code" placeholder="अपना HTML कोड यहाँ लिखें"><h1>Hello World!</h1>
+<p>My first website</p></textarea>
+<button onclick="runCode()">Run Code</button>
+<button onclick="clearCode()">Clear</button>
+<h3>Result</h3>
+<iframe id="result" sandbox="allow-scripts"></iframe>
+</div>
+</section>
+
+<section id="account" class="hidden">
+<h2>My Account</h2>
+<div class="card">
+<p>यह शुरुआती Demo Account है।</p>
+<input id="studentName" placeholder="अपना नाम लिखें">
+<button onclick="saveName()">Save Name</button>
+<p id="welcome"></p>
+<p id="progress">Completed lessons: 0</p>
 </div>
 </section>
 
 <footer>
-© 2026 Free Coding Academy<br>
-Learn. Create. Grow.
+<p>Free Coding Academy © 2026</p>
+<p>Learn Today, Build Tomorrow</p>
 </footer>
 
 <script>
-function goTo(id){
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
 }
 
 function searchCourses(){
- let value=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll("#courseList .card").forEach(card=>{
- card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
- });
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.course').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
 }
 
-function openLesson(id){
- document.querySelectorAll(".lesson").forEach(item=>item.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- goTo("lessons");
+function openCourse(name){
+show('video');
+document.getElementById('videoLink').value='';
+document.getElementById('player').src='';
+alert(name+' course चुना गया। अब इस पाठ का YouTube लिंक डालें।');
+}
+
+function playVideo(){
+let link=document.getElementById('videoLink').value.trim();
+let id='';
+try{
+let u=new URL(link);
+if(u.hostname.includes('youtu.be')) id=u.pathname.slice(1);
+else if(u.hostname.includes('youtube.com')){
+id=u.searchParams.get('v')||'';
+if(!id && u.pathname.includes('/embed/')) id=u.pathname.split('/embed/')[1].split('/')[0];
+}
+}catch(e){}
+if(!id){alert('कृपया सही YouTube वीडियो लिंक डालें।');return;}
+document.getElementById('player').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);
 }
 
 function runCode(){
- let code=document.getElementById("code").value;
- document.getElementById("result").srcdoc=code;
+let code=document.getElementById('code').value;
+document.getElementById('result').srcdoc=code;
 }
 
 function clearCode(){
- document.getElementById("code").value="";
- document.getElementById("result").srcdoc="";
+document.getElementById('code').value='';
+document.getElementById('result').srcdoc='';
 }
 
-runCode();
-</script>
+function saveName(){
+let name=document.getElementById('studentName').value.trim();
+if(!name){alert('पहले अपना नाम लिखें।');return;}
+localStorage.setItem('fcaStudentName',name);
+document.getElementById('welcome').innerText='Welcome, '+name+'!';
+}
 
+let saved=localStorage.getItem('fcaStudentName');
+if(saved){
+document.getElementById('welcome').innerText='Welcome, '+saved+'!';
+document.getElementById('studentName').value=saved;
+}
+</script>
 </body>
 </html>
